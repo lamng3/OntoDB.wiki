@@ -53,7 +53,7 @@ These have no stubs. Add one by writing the design next to the code that impleme
 
 - Another eviction policy beside LRU-K. Same `Evict` contract, compared in `benchmarks/eviction/`.
 - A different permutation set. Measured in `benchmarks/indexing/`.
-- Reclaiming old versions in the version index: keep tagged versions and the snapshots readers hold, drop the rest. MVCC itself is built (snapshot isolation and named versions); see the manual's Concurrency page.
+- A retention policy on top of `\vacuum`, such as keeping the last N commits or a time window. MVCC and reclaiming are built; see the manual's Concurrency page.
 - Leaf compression, delta-encoded keys. Say what happens to prefix bounds.
 - A query window around the shell. Same engine, a place to type and read rows.
 - Page checksums on the disk store, as PostgreSQL's `data_checksums` and InnoDB do, once pages exist. Checked on read, and by `\verify`.
